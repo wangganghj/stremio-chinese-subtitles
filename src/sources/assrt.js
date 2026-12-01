@@ -22,7 +22,10 @@ export async function resolveAssrt(id) {
   const data = await (await request(url)).json();
   if (data.status !== 0) throw new Error(data.errmsg || `ASSRT status ${data.status}`);
   const item = data.sub?.subs?.[0];
-  const file = item?.filelist?.find((x) => /\.(srt|ass|ssa|vtt)$/i.test(x.f || ''));
+  const rawFiles = item?.filelist;
+  const files = Array.isArray(rawFiles) ? rawFiles
+    : rawFiles && typeof rawFiles === 'object' ? Object.values(rawFiles) : [];
+  const file = files.find((x) => x && typeof x === 'object' && x.url && /\.(srt|ass|ssa|vtt)$/i.test(x.f || ''));
   const downloadUrl = file?.url || item?.url;
   if (!downloadUrl) throw new Error('ASSRT 没有返回下载地址');
   return { downloadUrl, filename: file?.f || item.filename || '' };

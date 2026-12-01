@@ -10,6 +10,5 @@ services:
       RESULTS_PER_SOURCE: "10"
       REQUEST_TIMEOUT_MS: "10000"
       ZIMUKU_BASE_URLS: "https://zimuku.org,https://srtku.com"
-      SUBHD_BASE_URLS: "https://subhd.tv,https://subhd.me,https://subhd.one,https://subhd.cc"
     ports:
       - "127.0.0.1:7000:7000"

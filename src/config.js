@@ -8,6 +8,5 @@ export const config = {
   timeout: Number(process.env.REQUEST_TIMEOUT_MS || 10000),
   limit: Math.min(15, Math.max(1, Number(process.env.RESULTS_PER_SOURCE || 10))),
   assrtToken: process.env.ASSRT_TOKEN || '',
-  zimukuBases: csv('ZIMUKU_BASE_URLS', 'https://zimuku.org,https://srtku.com'),
-  subhdBases: csv('SUBHD_BASE_URLS', 'https://subhd.tv,https://subhd.me,https://subhd.one,https://subhd.cc')
+  zimukuBases: csv('ZIMUKU_BASE_URLS', 'https://zimuku.org,https://srtku.com')
 };

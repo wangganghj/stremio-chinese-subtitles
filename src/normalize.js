@@ -121,9 +121,6 @@ export function textToCues(content) {
     const endStr = match[3];
     let rawText = match[4] || '';
 
-    // Strip trailing cue index of the next cue if it got caught in rawText
-    rawText = rawText.replace(/\n\s*\d+\s*$/, '');
-
     const startMs = parseTimestamp(startStr);
     const endMs = parseTimestamp(endStr);
     const text = cleanSubtitleText(rawText);

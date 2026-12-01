@@ -19,8 +19,19 @@ export async function searchZimuku(query) {
 }
 
 export async function resolveZimuku(detailUrl) {
-  const $ = cheerio.load(await (await request(detailUrl)).text());
+  const response = await request(detailUrl);
+  const $ = cheerio.load(await response.text());
   const link = $('a[href*="/dld/"], a[href*="download"], a[href$=".srt"], a[href$=".ass"], a[href$=".zip"]').first();
-  if (!link.length) throw new Error('字幕库详情页未找到下载链接（页面结构可能已更新）');
-  return { downloadUrl: new URL(link.attr('href'), detailUrl).href, filename: link.text().trim() };
+  if (!link.length) throw new Error('字幕库详情页未找到下载链接（可能被防火墙拦截或需要验证）');
+  let downloadUrl = new URL(link.attr('href'), response.url || detailUrl).href;
+  // /dld/ is a download selection page, not the subtitle bytes.
+  if (new URL(downloadUrl).pathname.includes('/dld/')) {
+    const page = await request(downloadUrl, { headers: { referer: detailUrl } });
+    const selection = cheerio.load(await page.text());
+    const direct = selection('a[href*="/download/"], a[href$=".srt"], a[href$=".ass"], a[href$=".ssa"], a[href$=".vtt"], a[href$=".zip"]').first();
+    if (!direct.length) throw new Error('字幕库下载页没有文件链接，可能需要人机验证');
+    downloadUrl = new URL(direct.attr('href'), page.url || downloadUrl).href;
+  }
+  // Anchor labels such as “下载字幕” are not filenames.
+  return { downloadUrl };
 }

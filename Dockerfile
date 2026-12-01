@@ -1,7 +1,7 @@
 FROM node:22-alpine
 
 LABEL org.opencontainers.image.source="https://github.com/wangganghj/stremio-chinese-subtitles"
-LABEL org.opencontainers.image.description="Stremio Chinese subtitles addon for ASSRT, Zimuku and SubHD"
+LABEL org.opencontainers.image.description="Stremio Chinese subtitles addon for Thunder, ASSRT and Zimuku"
 LABEL org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app
@@ -12,6 +12,8 @@ RUN npm install --global pnpm@11.19.0 \
     && pnpm store prune
 
 COPY --chown=node:node src ./src
+COPY --chown=node:node THIRD_PARTY_NOTICES.md ./
+COPY --chown=node:node licenses ./licenses
 
 ENV NODE_ENV=production \
     PORT=7000
